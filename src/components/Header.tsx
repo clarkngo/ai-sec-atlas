@@ -3,6 +3,7 @@ import type { AtlasData, AtlasNode, LayoutDirection, Severity } from '../types';
 import type { View } from '../lib/urlState';
 import { isMuted, onMuteChange, play, setMuted } from '../lib/sound';
 import { SearchBox } from './SearchBox';
+import { GitHubStars } from './GitHubStars';
 
 interface Props {
   data: AtlasData;
@@ -156,7 +157,8 @@ export function Header(p: Props) {
 
         <SearchBox query={p.query} onQuery={p.onQuery} results={p.results} onPick={p.onPick} />
 
-        <div className="ml-auto hidden items-center gap-2 font-mono text-[10px] tracking-wide sm:flex">
+        <div className="ml-auto flex items-center gap-2">
+        <div className="hidden items-center gap-2 font-mono text-[10px] tracking-wide sm:flex">
           <span
             className="rounded border border-[var(--atlas-critical)]/40 bg-[var(--atlas-critical)]/10 px-2 py-1 text-[var(--atlas-critical)]"
             title="Critical threats and vulnerabilities in view"
@@ -169,6 +171,8 @@ export function Header(p: Props) {
           >
             HIGH {p.metrics.high}
           </span>
+        </div>
+        <GitHubStars />
         </div>
       </div>
 
